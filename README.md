@@ -35,7 +35,7 @@ Nine end-to-end projects. Each one starts from a business question and ends with
 | **Push back on the easy answer** | Congestion toll: the quick comparison shows −2.6%, but a year with no toll shows −4.4%. The memo says "no detectable effect", not "the toll cut trips". |
 | **Turn a model into a decision with a dollar value** | Fraud: the decision layer alone saves $1,152 per 1,000 payments with the same model. Driver pay: a constrained optimizer with guardrails. Home values: a 1-point rate rise priced at $0.45 to $1.2 trillion of housing value, and the 50 largest metros ranked by exposure. |
 | **Build at production scale and quality** | DuckDB, PySpark and AWS Athena over billions of rows; a FastAPI service in Docker with CD; CI that reruns every notebook and fails if results drift. |
-| **Own mistakes in the open** | RAG documents a miscounted refusal check and its fix; hotel ranking documents a position bias found in its own evaluation and corrects it; A/B testing drops a pre-registered question in a dated note when its own check failed. |
+| **Own mistakes in the open** | RAG documents a miscounted refusal check and its fix; hotel ranking documents a position bias found in its own evaluation and corrects it; A/B testing drops a pre-registered question in a dated note when its own check failed; housing ran a pre-registered test that showed its 12-month forecast was no better than a no-change baseline, and narrowed the claim to short horizons, ranking and rate stress. |
 
 ---
 
