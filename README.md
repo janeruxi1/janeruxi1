@@ -19,7 +19,7 @@ Nine end-to-end projects. Each one starts from a business question and ends with
 | 💸 [Churn and retention offers](https://github.com/janeruxi1/churn-uplift-decisioning) | Who will churn, and is a retention offer worth it? | Out-of-time churn model, survival-based lifetime value, propensity-weighted (doubly robust) experiment readout, uplift models | **Real**: 2M KKBox subscriptions; 11,896-customer retention experiment | [Demo](https://janeruxi1-churn-uplift-decisioning.streamlit.app/) · [Memo](https://github.com/janeruxi1/churn-uplift-decisioning/blob/main/reports/decision_memo.md) |
 | 🏨 [Hotel search ranking](https://github.com/janeruxi1/Hotel-Search-Ranking) | Which ranking change deserves an A/B test slot? | Causal effect from randomized logs, conditional logit, LambdaMART, A/B test sizing | **Real**: 9.9M Expedia impressions | [Demo](https://janeruxi1-hotel-search-ranking.streamlit.app/) · [Memo](https://github.com/janeruxi1/Hotel-Search-Ranking/blob/main/reports/decision_memo.md) |
 | 🧮 [Product analytics in SQL](https://github.com/janeruxi1/ecommerce-sql-product-analytics) | Where does checkout leak, why did revenue fall, did the test win? | BigQuery SQL: funnels, sessionization, cohorts, north-star metric, A/B readout in SQL | GA4 sample (real, obfuscated) + theLook | [Cases](https://github.com/janeruxi1/ecommerce-sql-product-analytics#the-cases) |
-| 🔎 [RAG evaluation](https://github.com/janeruxi1/StreamFlix-RAG-evaluation) | Is the LLM support assistant ready for a pilot? | Golden-set design, validated LLM-as-judge, PyTorch fine-tuned ticket router | Synthetic help centre; Banking77 | [Demo](https://janeruxi1-streamflix-rag-evaluation.streamlit.app/) · [Memo](https://github.com/janeruxi1/StreamFlix-RAG-evaluation/blob/main/reports/decision_memo.md) |
+| 🔎 [RAG evaluation](https://github.com/janeruxi1/StreamFlix-RAG-evaluation) | Is the LLM support assistant ready for a pilot? | Golden-set design, validated LLM-as-judge, fine-tuned transformer intent classifier (Banking77 text classification) | Synthetic help centre; Banking77 | [Demo](https://janeruxi1-streamflix-rag-evaluation.streamlit.app/) · [Memo](https://github.com/janeruxi1/StreamFlix-RAG-evaluation/blob/main/reports/decision_memo.md) |
 
 **Short on time?** Read the [congestion toll memo](https://github.com/janeruxi1/nyc-congestion-toll-causal-impact/blob/main/reports/decision_memo.md) (causal inference on real data), the [driver pay README](https://github.com/janeruxi1/ridehail-driver-pay-optimization) (modeling through to a deployed service), and the [fraud decision table](https://github.com/janeruxi1/card-fraud-decisioning/blob/main/docs/results.md#the-decision) (turning a model score into dollars).
 
@@ -30,7 +30,7 @@ Nine end-to-end projects. Each one starts from a business question and ends with
 | Responsibility | Where to see it |
 |---|---|
 | **Frame an ambiguous business question** and agree metrics and guardrails first | Every project opens with a brief and a decision rule; in hotel ranking and RAG evaluation the rule was committed to git before the results existed. |
-| **Find the causal effect when there is no experiment** | Congestion toll: three methods that check each other, seven fake toll dates and a HonestDiD sensitivity analysis. Hotel ranking: randomized searches show ranked traffic overstates position effects 3.4×. |
+| **Find the causal effect when there is no experiment** | Congestion toll: three methods that check each other, seven placebo dates and a HonestDiD sensitivity analysis. Hotel ranking: randomized searches show ranked traffic overstates position effects 3.4×. |
 | **Design experiments that answer the decision** | Hotel ranking: a multi-arm test where the guardrail, not the lift, sets the size. Driver pay: a switchback test sized on real variation. A/B testing: an e-mail test sized, checked and rolled out with a holdback. Churn: a "randomized" retention campaign that wasn't, caught by a balance check and read with a doubly robust estimator. |
 | **Push back on the easy answer** | Congestion toll: the quick comparison shows −2.6%, but a year with no toll shows −4.4%. The memo says "no detectable effect", not "the toll cut trips". |
 | **Turn a model into a decision with a dollar value** | Fraud: the decision layer alone saves $1,152 per 1,000 payments with the same model. Driver pay: a constrained optimizer with guardrails. Home values: a 1-point rate rise priced at $0.45 to $1.2 trillion of housing value, and the 50 largest metros ranked by exposure. |
@@ -46,7 +46,7 @@ Nine end-to-end projects. Each one starts from a business question and ends with
 
 - **Answer:** on all 1.3 billion trips from 2022 to August 2026, no detectable effect on trips in year one: **+1.0% (95% CI −0.3% to +2.3%)**. Trips did get 5.0% faster, and shared-ride requests fell 12.7%.
 - **Why the quick answer is wrong:** 2025 vs 2024 shows −2.6%, but the same comparison a year earlier, with no toll, shows −4.4%.
-- **Stress-tested:** seven fake toll dates, a wild cluster bootstrap, and HonestDiD: a drop of 5% or more stays ruled out unless the zone's decline sped up by more than 131% of its pre-toll pace. The pipeline also runs on AWS S3 + Athena ($0.24, 504 of 504 checks match).
+- **Stress-tested:** seven placebo dates, a wild cluster bootstrap, and HonestDiD: a drop of 5% or more stays ruled out unless the zone's decline sped up by more than 131% of its pre-toll pace. The pipeline also runs on AWS S3 + Athena ($0.24, 504 of 504 checks match).
 
 [Demo](https://janeruxi1-nyc-congestion-toll-causal-impact.streamlit.app/) · [Memo](https://github.com/janeruxi1/nyc-congestion-toll-causal-impact/blob/main/reports/decision_memo.md) · [Code](https://github.com/janeruxi1/nyc-congestion-toll-causal-impact)
 
@@ -84,6 +84,7 @@ More in the table above: [churn and retention offers](https://github.com/janerux
 ## 🛠️ Skills
 - **Causal inference and experimentation:** DiD and event studies, HonestDiD, synthetic control, double ML, uplift; power analysis, SRM, CUPED, Bayesian A/B, switchback and multi-arm test design
 - **ML:** LightGBM/XGBoost, learning to rank, PyTorch fine-tuning, calibration, SHAP, survival analysis, forecasting with backtests (including hierarchical reconciliation), LLM evaluation
+- **NLP / text classification:** multi-class intent classification (Banking77, 77 classes), TF-IDF and fine-tuned transformer (BGE) encoders, macro-F1, calibration (ECE) and selective prediction; RAG retrieval and LLM-as-judge evaluation
 - **Decision science:** expected-cost policies, budget allocation, mixed-integer optimization, simulation, offline policy evaluation
 - **Data and engineering:** Python, SQL (BigQuery, DuckDB), PySpark, AWS (S3, Athena, CloudFormation), FastAPI, Docker, MLflow, pytest, GitHub Actions
 - **At work:** Databricks, SQL Server, Oracle, Power BI, Tableau
@@ -92,7 +93,7 @@ More in the table above: [churn and retention offers](https://github.com/janerux
 
 ## 🎯 How I work
 - **Start from the decision.** Agree the question, the metric and the guardrails before touching the data.
-- **Try to break my own result.** Placebos, fake dates, backtests and known-truth simulations before reporting a number.
+- **Try to break my own result.** Placebo tests, backtests and known-truth simulations before reporting a number.
 - **Report uncertainty in plain words.** "No detectable effect" and "not measurable" are answers too.
 
 📫 [LinkedIn](https://www.linkedin.com/in/xiru) · [Email](mailto:ruthruxi@gmail.com) — if you're hiring for experimentation, causal inference, pricing, marketplace, risk or applied ML work, I'd be glad to talk.
