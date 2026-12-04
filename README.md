@@ -1,6 +1,8 @@
 # 👋 Hi, I'm Xi Ru
 **Data Scientist.** I turn experiments, causal analysis, models and forecasts into decisions a business can act on, and I say how sure we are.
 
+**5 years in insurance analytics:** campaign targeting and retention in sales and marketing, then book-of-business profitability on a portfolio management team. The projects below are public proof of the methods I use at work.
+
 📍 Redmond, Washington · 💼 Open to Senior Data Scientist and Data Scientist roles: product, decision science, applied ML, marketplace and pricing · 📫 [ruthruxi@gmail.com](mailto:ruthruxi@gmail.com) · [LinkedIn](https://www.linkedin.com/in/xiru)
 
 ---
