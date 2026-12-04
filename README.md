@@ -67,6 +67,18 @@ Nine end-to-end projects. Each starts from a business question, ends with a writ
 - **Safety first:** the `cited` prompt refused **25 of 25** unanswerable questions with **0** fabricated citations; the `naive` prompt declined only 10 of 25. The LLM judge was validated on known cases before any score was used.
 - **Ticket routing:** on 3,080 real banking tickets, a fine-tuned BGE-small model routes 97% automatically at 95% accuracy, against 66.6% for a zero-shot gpt-4o-mini.
 
+### 🧪 A/B Testing on Real Experiments: One Test to Rollout, 22,743 as a Programme
+[![CI](https://github.com/janeruxi1/ab-testing-real-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/janeruxi1/ab-testing-real-experiments/actions) [![Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit)](https://janeruxi1-ab-testing-project.streamlit.app/)
+
+- **One test, plan to rollout:** with the analysis plan committed first, the men's e-mail lifts spend **+$0.77 per customer** (95% CI +0.48 to +1.05), about $207 per 1,000 e-mailed; a segment-targeting policy that won the search failed on held-out customers.
+- **Trust in a testing programme:** a routine sample-ratio check flags **70%** of headline tests in Upworthy's known broken-randomization window and 0.5% outside it, and only **47%** of a winning headline's lift survives on fresh traffic.
+
+### 💸 Churn and Retention Offers
+[![CI](https://github.com/janeruxi1/churn-uplift-decisioning/actions/workflows/ci.yml/badge.svg)](https://github.com/janeruxi1/churn-uplift-decisioning/actions) [![Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit)](https://janeruxi1-churn-uplift-decisioning.streamlit.app/)
+
+- **Who churns:** an out-of-time LightGBM model on 2 million KKBox subscriptions reaches **60%** of churners in its top 10% of scores (PR-AUC 0.594 against a 9.0% churn rate).
+- **Is the offer worth it:** a real retention call shows no detectable effect, **−0.49 points** of churn (95% CI −1.49 to +0.51), after a balance check showed the "randomized" hold-out wasn't random; the memo recommends a 256-per-arm test, not a rollout.
+
 ---
 
 ## 🛠️ Skills
